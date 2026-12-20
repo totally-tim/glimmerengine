@@ -1,0 +1,70 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": { "major": 3, "minor": 28, "patch": 0 },
+  "configurePresets": [
+    {
+      "name": "blackwell",
+      "displayName": "Blackwell sm_120a (RTX 5090 / RTX PRO 6000) release",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_CUDA_ARCHITECTURES": "120a",
+        "GLIMMERENGINE_BUILD_TESTS": "OFF",
+        "GLIMMERENGINE_BUILD_BENCH": "ON"
+      }
+    },
+    {
+      "name": "blackwell-dev",
+      "displayName": "Blackwell sm_120a with tests and benchmarks",
+      "inherits": "blackwell",
+      "cacheVariables": {
+        "GLIMMERENGINE_BUILD_TESTS": "ON"
+      }
+    },
+    {
+      "name": "blackwell-smoke",
+      "displayName": "Blackwell sm_120a smoke + kernel tests only",
+      "inherits": "blackwell-dev",
+      "cacheVariables": {
+        "GLIMMERENGINE_SMOKE_ONLY": "ON",
+        "GLIMMERENGINE_BUILD_BENCH": "OFF"
+      }
+    },
+    {
+      "name": "cpu-dev",
+      "displayName": "CPU-only frontend, tokenizer, image processor and cache tests (no CUDA)",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build-cpu",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "GLIMMERENGINE_CPU_ONLY": "ON",
+        "GLIMMERENGINE_BUILD_TESTS": "ON",
+        "GLIMMERENGINE_BUILD_BENCH": "OFF"
+      }
+    }
+  ],
+  "buildPresets": [
+    { "name": "blackwell", "configurePreset": "blackwell" },
+    { "name": "blackwell-dev", "configurePreset": "blackwell-dev" },
+    { "name": "blackwell-smoke", "configurePreset": "blackwell-smoke" },
+    { "name": "cpu-dev", "configurePreset": "cpu-dev" }
+  ],
+  "testPresets": [
+    {
+      "name": "blackwell-dev",
+      "configurePreset": "blackwell-dev",
+      "output": { "outputOnFailure": true }
+    },
+    {
+      "name": "blackwell-smoke",
+      "configurePreset": "blackwell-smoke",
+      "output": { "outputOnFailure": true }
+    },
+    {
+      "name": "cpu-dev",
+      "configurePreset": "cpu-dev",
+      "output": { "outputOnFailure": true }
+    }
+  ]
+}

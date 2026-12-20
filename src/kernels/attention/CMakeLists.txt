@@ -1,0 +1,8 @@
+add_library(glimmerengine_kernels_attention STATIC
+  qk_rope_kv.cu
+  swa_attention.cu
+  global_attention.cu
+)
+glimmerengine_internal_includes(glimmerengine_kernels_attention)
+glimmerengine_cuda_target(glimmerengine_kernels_attention)
+target_link_libraries(glimmerengine_kernels_attention PUBLIC glimmerengine_core CUDA::cudart)

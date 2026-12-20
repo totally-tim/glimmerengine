@@ -1,0 +1,13 @@
+if(GLIMMERENGINE_CPU_ONLY)
+  set(_components text cache)
+elseif(GLIMMERENGINE_SMOKE_ONLY)
+  set(_components core cache kernels text model)
+else()
+  set(_components core cache kernels text model engine serve)
+endif()
+
+foreach(component IN LISTS _components)
+  if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/${component}/CMakeLists.txt)
+    add_subdirectory(${component})
+  endif()
+endforeach()

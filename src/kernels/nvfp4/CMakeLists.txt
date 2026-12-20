@@ -1,0 +1,7 @@
+add_library(glimmerengine_kernels_nvfp4 STATIC
+  nvfp4_linear.cu
+  nvfp4_ops.cu
+)
+glimmerengine_internal_includes(glimmerengine_kernels_nvfp4)
+glimmerengine_cuda_target(glimmerengine_kernels_nvfp4)
+target_link_libraries(glimmerengine_kernels_nvfp4 PUBLIC glimmerengine_core CUDA::cudart)
